@@ -1,0 +1,47 @@
+g++ -std=c++20 -pthread -Isrc -DENABLE_DUAL_FEED=1 -O2 -Wall -Wextra -Wpedantic -MMD -MP -c apps/multicast_demo.cpp -o build/apps/multicast_demo.o
+g++ -std=c++20 -pthread -Isrc -DENABLE_DUAL_FEED=1 -O2 -Wall -Wextra -Wpedantic -MMD -MP -c tests/ingress_test.cpp -o build/tests/ingress_test.o
+g++ -std=c++20 -pthread -Isrc -DENABLE_DUAL_FEED=1 -O2 -Wall -Wextra -Wpedantic build/tests/ingress_test.o build/src/moldudp64.o build/src/udp_socket.o build/src/sequencer.o build/src/replay.o build/src/journal.o build/src/ingress.o  -o build/ingress_test
+g++ -std=c++20 -pthread -Isrc -DENABLE_DUAL_FEED=1 -O2 -Wall -Wextra -Wpedantic build/apps/multicast_demo.o build/src/moldudp64.o build/src/udp_socket.o build/src/sequencer.o build/src/replay.o build/src/journal.o build/src/ingress.o  -o build/multicast_demo
+build/phase1_demo
+100 -> ABC
+101 -> ABCDEFGHIJKL
+build/sequence_demo
+100
+101
+102
+build/recovery_demo lost
+Delivered: 100 101 102 103
+Resend requests: 1
+Timed out: no
+build/recovery_demo timeout
+Delivered: 100
+Resend requests: 4
+Timed out: yes
+build/recovery_demo backup
+Delivered: 100 101 102 103
+Resend requests: 0
+Timed out: no
+build/recovery_demo both-lost
+Delivered: 100 101 102 103
+Resend requests: 1
+Timed out: no
+sh tests/multicast.sh build/multicast_demo
+publish_to_durable_us p50=13133 p99=17863 p99.9=17863
+next=148 requests=8 peak_buffered=23
+next=148 requests=0 peak_buffered=0
+sh tests/journal_test.sh build/journal_demo
+Journal crash, resume, and corruption cases passed
+build/protocol_test
+Protocol fixture and all truncated prefixes passed
+sh tests/demo_test.sh build/phase1_demo
+Both loopback UDP cases passed
+build/sequencer_test
+build/ingress_test
+build/parser_mutation
+10000 seeded parser mutations passed
+build/replay_benchmark
+feed,policy,requests,p99_gap_us,p99_delivery_us,p99_clean_us,p99_gap_affected_us,requests_per_gap
+A,immediate,120,8,13,0,13,1
+A,wait,85,15,20,0,20,0.708333
+A+B,immediate,120,8,13,0,13,1
+A+B,wait,50,15,20,0,20,0.416667

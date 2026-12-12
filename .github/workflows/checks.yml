@@ -1,0 +1,19 @@
+name: C++ checks
+on: [push, pull_request]
+jobs:
+  make:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        target: [test, sanitize, tsan, fuzz-smoke]
+    steps:
+      - uses: actions/checkout@v4
+      - run: make -j2 ${{ matrix.target }}
+  cmake:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libgtest-dev libbenchmark-dev
+      - run: cmake -S . -B build -DGOOGLE_TOOLS=ON -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build -j2
+      - run: ctest --test-dir build --output-on-failure

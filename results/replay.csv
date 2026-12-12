@@ -1,0 +1,5 @@
+feed,policy,requests,p99_gap_us,p99_delivery_us,p99_clean_us,p99_gap_affected_us,requests_per_gap
+A,immediate,120,8,13,0,13,1
+A,wait,85,15,20,0,20,0.708333
+A+B,immediate,120,8,13,0,13,1
+A+B,wait,50,15,20,0,20,0.416667

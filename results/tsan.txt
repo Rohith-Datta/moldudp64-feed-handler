@@ -1,0 +1,9 @@
+make build/tsan/multicast_demo BUILD=build/tsan CXXFLAGS="-O1 -g -fsanitize=thread -fno-pie -no-pie"
+make[1]: Entering directory '/workspace/scratch/878b6f4a37e4/moldudp64-feed-handler'
+g++ -std=c++20 -pthread -Isrc -DENABLE_DUAL_FEED=1 -O1 -g -fsanitize=thread -fno-pie -no-pie -MMD -MP -c apps/multicast_demo.cpp -o build/tsan/apps/multicast_demo.o
+g++ -std=c++20 -pthread -Isrc -DENABLE_DUAL_FEED=1 -O1 -g -fsanitize=thread -fno-pie -no-pie build/tsan/apps/multicast_demo.o build/tsan/src/moldudp64.o build/tsan/src/udp_socket.o build/tsan/src/sequencer.o build/tsan/src/replay.o build/tsan/src/journal.o build/tsan/src/ingress.o  -o build/tsan/multicast_demo
+make[1]: Leaving directory '/workspace/scratch/878b6f4a37e4/moldudp64-feed-handler'
+sh tests/multicast.sh build/tsan/multicast_demo
+publish_to_durable_us p50=7384 p99=10343 p99.9=10343
+next=148 requests=8 peak_buffered=23
+next=148 requests=0 peak_buffered=0

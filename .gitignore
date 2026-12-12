@@ -1,0 +1,23 @@
+# Build outputs
+/build/
+*.o
+*.d
+*.a
+*.so
+*.out
+
+# Temporary journals & test logs
+*.journal
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
